@@ -7,6 +7,9 @@ use App\Http\Requests\ProjectFilterRequest;
 use App\Http\Resources\ProjectCollection;
 use App\Http\Resources\ProjectShowResource;
 use App\Models\Project;
+use App\Pipelines\Filters\SortAmountFilter;
+use App\Pipelines\Filters\SortDateFilter;
+use App\Pipelines\Filters\SortOrderFilter;
 use App\Pipelines\Filters\StartDateFilter;
 use App\Pipelines\Filters\StatusFilter;
 use App\Pipelines\ProjectPipeline;
@@ -28,6 +31,9 @@ class ProjectController extends Controller
         $pipeline = new ProjectPipeline([
             StatusFilter::class,
             StartDateFilter::class,
+            SortOrderFilter::class,
+            SortDateFilter::class,
+            SortAmountFilter::class,
         ]);
 
         // Обходим все классы фильтрации и формируем окончательный query-builder.
