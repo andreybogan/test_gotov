@@ -22,7 +22,7 @@ class ProjectFactory extends Factory
             'name' => fake()->company(),
             'start_at' => fake()->dateTimeBetween('-1 years', now()),
             'slug' => fake()->slug(3),
-            'description' => fake()->randomHtml(1000),
+            'description' => fake()->randomHtml(),
         ];
     }
 }
