@@ -4,27 +4,43 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ProjectFilterRequest;
+use App\Http\Resources\ProjectCollection;
 use App\Http\Resources\ProjectShowResource;
 use App\Models\Project;
+use App\Pipelines\Filters\StartDateFilter;
+use App\Pipelines\Filters\StatusFilter;
+use App\Pipelines\ProjectPipeline;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Метод контроллера отвечающий за вывод списка проектов.
+     * @param ProjectFilterRequest $request
+     * @return ProjectCollection
      */
-    public function index(ProjectFilterRequest $request): \App\Http\Resources\ProjectCollection
+    public function index(ProjectFilterRequest $request): ProjectCollection
     {
-        $data = $request->validated();
+        // Валидируем данные поступившие из запроса.
+        $request->validated();
 
-        $projects = Project::paginate(3);
+        // Инициализируем класс ProjectPipeline и выбираем классы фильтрации.
+        $pipeline = new ProjectPipeline([
+            StatusFilter::class,
+            StartDateFilter::class,
+        ]);
 
-        return new \App\Http\Resources\ProjectCollection($projects);
+        // Обходим все классы фильтрации и формируем окончательный query-builder.
+        // Применяем метод пагинации и подставляем количество результатов для вывода на странице.
+        $projects = $pipeline->apply(Project::query())->paginate($request->per_page);
+
+        return new ProjectCollection($projects);
     }
 
     /**
-     * Display the specified resource.
+     * Метод контроллера отвечающий за вывод указанного проекта.
+     * @param Project $project - объект указанного проекта.
+     * @return JsonResponse
      */
     public function show(Project $project): JsonResponse
     {

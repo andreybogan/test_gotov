@@ -26,7 +26,27 @@ class ProjectFilterRequest extends FormRequest
             'sort_amount' => 'nullable|in:ask,desk',
             'start_date' => 'nullable|date-format:Y-m-d',
             'status' => 'nullable|in:активен,закрыт',
-            'pagination' => 'nullable|integer|between:3,10',
+            'per_page' => 'nullable|integer|between:3,10',
         ];
+    }
+
+    /**
+     * Подготавливаем данные из запроса перед применением правил валидации.
+     * @return void
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'per_page' => $this->per_page ?? 3,
+            'status' => $this->status ?? 'активен',
+            'sort_order' => $this->sort_order ?? 'активен',
+            'sort_date' => $this->sort_date ?? 'активен',
+            'sort_amount' => $this->sort_amount ?? 'активен',
+        ]);
+    }
+
+    protected function passedValidation(): void
+    {
+        request()->merge($this->toArray());
     }
 }
