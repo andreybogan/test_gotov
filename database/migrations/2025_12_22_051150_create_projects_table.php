@@ -18,9 +18,9 @@ return new class extends Migration
             $table->text('description');
             $table->enum('status', ['черновик', 'активен', 'закрыт'])->default('черновик');
             $table->dateTime('start_at');
-            $table->text('sub_description')->nullable();
+            $table->longText('sub_description')->nullable();
             $table->unsignedInteger('donation_amount')->default(0);
-            $table->integer('sort_order')->default(0);
+            $table->integer('sort_order')->default(10000000);
             $table->timestamps();
         });
     }
