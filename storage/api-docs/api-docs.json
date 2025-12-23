@@ -1,0 +1,229 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "My Doc API",
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/": {},
+        "/api/donations": {
+            "post": {
+                "tags": [
+                    "Donation"
+                ],
+                "summary": "Создать",
+                "operationId": "5a397e401ff06150fe1d45f161f458fc",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "allOf": [
+                                    {
+                                        "properties": {
+                                            "project_id": {
+                                                "type": "integer"
+                                            },
+                                            "donate_at": {
+                                                "type": "string",
+                                                "format": "date"
+                                            },
+                                            "amount": {
+                                                "type": "integer"
+                                            },
+                                            "comment": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "project_id": {
+                                                    "type": "integer"
+                                                },
+                                                "donate_at": {
+                                                    "type": "string",
+                                                    "format": "date"
+                                                },
+                                                "amount": {
+                                                    "type": "integer"
+                                                },
+                                                "comment": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/projects": {
+            "get": {
+                "tags": [
+                    "Project"
+                ],
+                "summary": "Получить список",
+                "operationId": "fa3eb0eb4c92e794b642e792ff5aef88",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "allOf": [
+                                    {
+                                        "properties": {
+                                            "project_id": {
+                                                "type": "integer"
+                                            },
+                                            "donate_at": {
+                                                "type": "string",
+                                                "format": "date"
+                                            },
+                                            "amount": {
+                                                "type": "integer"
+                                            },
+                                            "comment": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "description": {
+                                                        "type": "text"
+                                                    },
+                                                    "status": {
+                                                        "type": "string"
+                                                    },
+                                                    "start_at": {
+                                                        "type": "string",
+                                                        "format": "date"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/projects/{project}": {
+            "get": {
+                "tags": [
+                    "Project"
+                ],
+                "summary": "Единичная запись",
+                "operationId": "4ea4c69a923fc8659accad50ef64a8b9",
+                "parameters": [
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "description": "Slug проекта",
+                        "required": true,
+                        "example": "this_slug"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "description": {
+                                                        "type": "text"
+                                                    },
+                                                    "status": {
+                                                        "type": "string"
+                                                    },
+                                                    "start_at": {
+                                                        "type": "string",
+                                                        "format": "date"
+                                                    },
+                                                    "donation_amount": {
+                                                        "type": "intager"
+                                                    },
+                                                    "sub_description": {
+                                                        "type": "text"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Donation",
+            "description": "Donation"
+        },
+        {
+            "name": "Project",
+            "description": "Project"
+        }
+    ]
+}
